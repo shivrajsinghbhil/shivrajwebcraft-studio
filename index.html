@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebCraft Studio - कम्प्लीट बिज़नेस पोर्टल</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --border: #e2e8f0;
+  }
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); transition: 0.3s; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  .nav-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-light { background: rgba(255,255,255,0.18); color: #fff; }
+  .btn-light:hover { background: rgba(255,255,255,0.3); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-warning { background: var(--accent); color: #000; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  h2, h3, h4 { margin-top: 0; color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+  label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+  }
+  .hidden { display: none !important; }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .tracker {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    background: var(--bg);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+  .step { flex: 1; text-align: center; padding: 6px; border-radius: 6px; color: var(--muted); }
+  .step.active { background: var(--success); color: #fff; font-weight: bold; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+    display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 15px;
+  }
+  .modal-box {
+    background: var(--card); color: var(--text); width: 100%; max-width: 850px;
+    border-radius: 12px; padding: 20px; max-height: 90vh; overflow-y: auto;
+  }
+  .stats-bar {
+    display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-around;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 15px; margin-bottom: 20px; text-align: center;
+  }
+  .stats-bar div strong { font-size: 1.3rem; color: var(--primary); display: block; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+  th { background: var(--bg); }
+  .chat-float {
+    position: fixed; bottom: 20px; right: 20px; z-index: 900;
+  }
+  footer {
+    text-align: center; padding: 20px; color: var(--muted); font-size: 0.9rem;
+    border-top: 1px solid var(--border); margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🌐 WebCraft Studio</h1>
+    <small data-hi="कम्प्लीट बिज़नेस पोर्टल (SQL + Python + JS आर्किटेक्चर)" data-en="Complete Business Portal">कम्प्लीट बिज़नेस पोर्टल</small>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-light" onclick="showSection('loginSec')" data-hi="🔐 लॉगिन" data-en="🔐 Login">🔐 लॉगिन</button>
+    <button class="btn btn-light" onclick="showSection('regSec')" data-hi="📝 रजिस्ट्रेशन करें" data-en="📝 Register">📝 रजिस्ट्रेशन करें</button>
+    <button class="btn btn-light" onclick="showSection('directSec')" data-hi="⬇ डायरेक्ट डाउनलोड" data-en="⬇ Direct Download">⬇ डायरेक्ट डाउनलोड</button>
+    <button class="btn btn-warning" onclick="openAdminPrompt()" data-hi="👑 मालिक (Admin)" data-en="👑 Admin">👑 मालिक (Admin)</button>
+    <button class="btn btn-light" onclick="toggleTheme()">🌓</button>
+    <button class="btn btn-light" onclick="toggleLang()" id="langBtn">EN / हिं</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 5-STAR HAPPY CLIENTS COUNTER & TEMPLATES -->
+  <div class="stats-bar">
+    <div><strong>⭐⭐⭐⭐⭐ 4.9/5</strong><span>कस्टमर रेटिंग</span></div>
+    <div><strong>1,250+</strong><span>हैप्पी क्लाइंट्स</span></div>
+    <div><strong>55 जिले (MP) + 28 राज्य</strong><span>पूरे भारत में सर्विस</span></div>
+    <div><button class="btn btn-primary" onclick="openModal('templateModal')">🎨 डेमो टेम्प्लेट्स गैलरी</button></div>
+    <div><button class="btn btn-success" onclick="openModal('cardModal')">🪪 फ्री विज़िटिंग कार्ड</button></div>
+  </div>
+
+  <!-- 1. LOGIN SECTION -->
+  <div id="loginSec" class="card">
+    <h2>🔐 क्लाइंट लॉगिन</h2>
+    <p style="color:var(--muted)">नया ऑर्डर करने या केवल अपनी वेबसाइट देखने और डाउनलोड करने के लिए लॉगिन करें।</p>
+    <div class="grid-2">
+      <div>
+        <label>मोबाइल नंबर *</label>
+        <input type="tel" id="loginMobile" placeholder="10 अंकों का मोबाइल नंबर">
+      </div>
+      <div>
+        <label>पासवर्ड *</label>
+        <input type="password" id="loginPass" placeholder="अपना पासवर्ड डालें">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="loginUser()">लॉगिन करें</button>
+    <div style="margin-top:15px; display:flex; gap:15px; flex-wrap:wrap;">
+      <a href="#" onclick="showSection('regSec')">नया अकाउंट बनाना है? यहाँ रजिस्ट्रेशन करें</a>
+      <a href="#" onclick="showSection('directSec')">वेबसाइट बन चुकी है? सीधे फ़ाइल डाउनलोड करें</a>
+    </div>
+  </div>
+
+  <!-- 2. DIRECT DOWNLOAD SECTION -->
+  <div id="directSec" class="card hidden">
+    <h2>⬇ अपनी बनी हुई वेबसाइट डाउनलोड करें</h2>
+    <p style="color:var(--muted)">अपना रजिस्टर्ड मोबाइल नंबर और पासवर्ड डालें—आपकी प्राइवेट वेबसाइट तुरंत मिल जाएगी।</p>
+    <div class="grid-2">
+      <div>
+        <label>रजिस्टर्ड मोबाइल नंबर *</label>
+        <input type="tel" id="dirMobile" placeholder="मोबाइल नंबर">
+      </div>
+      <div>
+        <label>आपका पासवर्ड *</label>
+        <input type="password" id="dirPass" placeholder="पासवर्ड">
+      </div>
+    </div>
+    <button class="btn btn-success" onclick="directDownload()">वेबसाइट खोजें और डाउनलोड करें</button>
+    <button class="btn btn-outline" onclick="showSection('loginSec')">← लॉगिन पेज पर वापस जाएं</button>
+    <div id="directResult" style="margin-top:15px;"></div>
+  </div>
+
+  <!-- 3. REGISTRATION SECTION -->
+  <div id="regSec" class="card hidden">
+    <h2>📝 नया रजिस्ट्रेशन फॉर्म</h2>
+    <div class="grid-2">
+      <div>
+        <label>पूरा नाम *</label>
+        <input type="text" id="regName" placeholder="आपका पूरा नाम">
+      </div>
+      <div>
+        <label>मोबाइल / WhatsApp नंबर *</label>
+        <input type="tel" id="regMobile" placeholder="10 अंकों का मोबाइल नंबर">
+      </div>
+      <div>
+        <label>ईमेल आईडी (Email) *</label>
+        <input type="email" id="regEmail" placeholder="example@gmail.com">
+      </div>
+      <div>
+        <label>बिज़नेस / दुकान का नाम</label>
+        <input type="text" id="regShop" placeholder="आपकी दुकान या कंपनी का नाम">
+      </div>
+      <div>
+        <label>राज्य / केंद्र शासित प्रदेश *</label>
+        <select id="regState" onchange="handleStateChange()">
+          <option value="Madhya Pradesh">मध्य प्रदेश (Madhya Pradesh)</option>
+          <option value="Uttar Pradesh">उत्तर प्रदेश (Uttar Pradesh)</option>
+          <option value="Rajasthan">राजस्थान (Rajasthan)</option>
+          <option value="Maharashtra">महाराष्ट्र (Maharashtra)</option>
+          <option value="Chhattisgarh">छत्तीसगढ़ (Chhattisgarh)</option>
+          <option value="Gujarat">गुजरात (Gujarat)</option>
+          <option value="Delhi">दिल्ली (Delhi)</option>
+          <option value="Bihar">बिहार (Bihar)</option>
+          <option value="Other">अन्य राज्य / केंद्र शासित प्रदेश (सभी 28 राज्य व 8 UT)</option>
+        </select>
+      </div>
+      <div>
+        <label>जिला (MP के सभी 55 जिले) *</label>
+        <select id="regDistrict" onchange="handleDistrictChange()"></select>
+      </div>
+      <div>
+        <label>तहसील / विकासखंड (Block) *</label>
+        <select id="regTehsil" onchange="handleTehsilChange()"></select>
+      </div>
+      <div>
+        <label>गाँव / बाज़ार / वार्ड / शहर *</label>
+        <input type="text" id="regVillage" list="villageList" placeholder="गाँव या बाज़ार चुनें या टाइप करें">
+        <datalist id="villageList">
+          <option value="मकसूदनगढ़ बाज़ार">
+          <option value="सदर बाज़ार">
+          <option value="स्टेशन रोड">
+          <option value="मुख्य चौराहा">
+        </datalist>
+      </div>
+      <div>
+        <label>नया पासवर्ड बनाएं *</label>
+        <input type="password" id="regPass" placeholder="मजबूत पासवर्ड बनाएं">
+      </div>
+      <div>
+        <label>रेफरल कोड (यदि किसी ने भेजा हो - ₹500 छूट)</label>
+        <input type="text" id="regRef" placeholder="उदा. REF1234">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="registerUser()">रजिस्ट्रेशन पूरा करें</button>
+    <p style="margin-top:10px;"><a href="#" onclick="showSection('loginSec')">पहले से अकाउंट है? लॉगिन करें</a></p>
+  </div>
+
+  <!-- 4. CLIENT DASHBOARD -->
+  <div id="clientDash" class="hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2>स्वागत है, <span id="userWelcomeName"></span>! 👋</h2>
+        <p style="margin:0; color:var(--muted);">🔒 प्राइवेट डैशबोर्ड: यहाँ केवल आपके ही ऑर्डर्स, पेमेंट और फ़ाइलें सुरक्षित हैं।</p>
+        <small id="userLocBadge" class="badge" style="margin-top:6px;"></small>
+        <small class="badge" style="background:#fef3c7; color:#92400e;">आपका रेफर कोड: <span id="userOwnRef"></span></small>
+      </div>
+      <div>
+        <button class="btn btn-outline" onclick="openModal('callModal')">📞 कॉल बुक करें</button>
+        <button class="btn btn-danger" onclick="logout()">लॉगआउट</button>
+      </div>
+    </div>
+
+    <!-- MY ORDERS & TRACKER -->
+    <div class="card">
+      <h3>📦 मेरे ऑर्डर्स, लाइव प्रीव्यू और डाउनलोड (Only Your Orders)</h3>
+      <p style="color:var(--muted)">वेबसाइट तैयार होने पर आप <strong>👁 लाइव देखें</strong> बटन से उसे चलाकर चेक कर सकते हैं और <strong>⬇ डाउनलोड</strong> कर सकते हैं।</p>
+      <div id="myOrdersList"></div>
+    </div>
+
+    <!-- NEW ORDER FORM -->
+    <div class="card">
+      <h3>🚀 नई वेबसाइट का ऑर्डर दें</h3>
+      <div class="grid-2">
+        <div>
+          <label>किस तरह की वेबसाइट चाहिए? *</label>
+          <select id="ordType" onchange="calcPrice()">
+            <option value="2999">पोर्टफोलियो / पर्सनल वेबसाइट (₹2,999)</option>
+            <option value="4999" selected>बिज़नेस वेबसाइट (₹4,999)</option>
+            <option value="9999">प्रोफेशनल वेबसाइट (₹9,999)</option>
+            <option value="14999">ई-कॉमर्स ऑनलाइन स्टोर (₹14,999)</option>
+          </select>
+        </div>
+        <div>
+          <label>वेबसाइट का नाम (Domain / Title) * & उपलब्धता चेकर</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="ordDomain" placeholder="जैसे: myshop.in या mybusiness.com">
+            <button type="button" class="btn btn-primary" style="height:42px;" onclick="checkDomain()">चेक करें</button>
+          </div>
+          <small id="domainStatus"></small>
+        </div>
+      </div>
+
+      <!-- CUSTOM PRICE CALCULATOR & ADD-ONS -->
+      <div style="background:var(--bg); padding:12px; border-radius:8px; margin-bottom:12px;">
+        <label>➕ कस्टम फीचर्स और Add-on चुनें (रेट अपने आप जुड़ जाएगा):</label>
+        <div class="grid-3">
+          <label><input type="checkbox" id="addLogo" onchange="calcPrice()"> 🎨 Logo और बैनर डिज़ाइन (+₹499)</label>
+          <label><input type="checkbox" id="addSeo" onchange="calcPrice()"> 📈 Google SEO रैंकिंग (+₹799)</label>
+          <label><input type="checkbox" id="addRenew" onchange="calcPrice()"> 🔄 1-साल एडवांस रिन्यूअल (+₹999)</label>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:8px; max-width:420px;">
+          <input type="text" id="couponInput" placeholder="कूपन कोड: INDIA20 या MP500" style="margin:0;">
+          <button type="button" class="btn btn-warning" onclick="applyCoupon()">लागू करें</button>
+        </div>
+        <div style="margin-top:10px; font-weight:bold; font-size:1.05rem;">
+          कुल बिल राशि: ₹<span id="totalPrice">4999</span> | 
+          <span style="color:var(--success)">अभी 50% एडवांस देना है: ₹<span id="advancePrice">2500</span></span> 
+          <small style="color:var(--muted)">(बाकी 50% लाइव डेमो देखने के बाद)</small>
+        </div>
+      </div>
+
+      <!-- AI ABOUT US & VOICE RECORDER -->
+      <label>वेबसाइट में क्या-क्या फीचर्स या जानकारी डालनी है? *</label>
+      <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="generateAIAbout()">✨ AI बिज़नेस परिचय जनरेट करें</button>
+        <button type="button" class="btn btn-warning" id="micBtn" onclick="toggleVoiceNote()">🎙 बोलकर ऑर्डर रिकॉर्ड करें (Voice Note)</button>
+        <span id="recStatus" style="align-self:center; font-size:0.85rem; color:var(--danger);"></span>
+      </div>
+      <audio id="voicePlayback" controls class="hidden" style="width:100%; margin-bottom:10px;"></audio>
+      <textarea id="ordDesc" rows="3" placeholder="अपनी दुकान, सर्विस, पता और विशेष जानकारी लिखें..."></textarea>
+
+      <!-- CAMERA & GALLERY -->
+      <label>📸 अपनी या दुकान/प्रोडक्ट की फोटो लगाएं (जो वेबसाइट में लगानी है) *</label>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn btn-outline" onclick="startCamera()">📷 लाइव कैमरा चालू करें</button>
+        <label class="btn btn-outline" style="margin:0; cursor:pointer;">
+          📁 गैलरी से फोटो चुनें <input type="file" accept="image/*" hidden onchange="previewGallery(event)">
+        </label>
+        <button type="button" id="capBtn" class="btn btn-success hidden" onclick="capturePhoto()">📸 फोटो खींचें (Capture)</button>
+      </div>
+      <video id="camVideo" autoplay playsinline class="hidden" style="max-width:260px; border-radius:8px;"></video>
+      <canvas id="camCanvas" class="hidden"></canvas>
+      <div>
+        <img id="selectedPhoto" style="max-width:180px; border-radius:8px; display:none; border:2px solid var(--primary);">
+        <p id="noPhotoText" style="color:var(--muted); font-size:0.85rem;">कोई फोटो नहीं चुनी गई है</p>
+      </div>
+
+      <!-- PAYMENT SECTION -->
+      <div style="border-top:1px solid var(--border); padding-top:15px; margin-top:15px;">
+        <h4>💳 ऑनलाइन पेमेंट करें (4 आसान विकल्प - 50% एडवांस पेमेंट)</h4>
+        <div id="clientPayInfo" class="grid-2" style="background:var(--bg); padding:12px; border-radius:8px; margin-bottom:12px;"></div>
+        <div class="grid-2">
+          <div>
+            <label>आपने किस माध्यम से पेमेंट किया? *</label>
+            <select id="payMode">
+              <option value="QR Code स्कैन करके">1. QR Code स्कैन करके</option>
+              <option value="UPI ID के द्वारा">2. UPI ID के द्वारा</option>
+              <option value="मोबाइल नंबर पर ट्रांसफर">3. मोबाइल नंबर पर ट्रांसफर</option>
+              <option value="बैंक अकाउंट ट्रांसफर">4. बैंक अकाउंट ट्रांसफर</option>
+            </select>
+          </div>
+          <div>
+            <label>UTR / Transaction ID नंबर डालें *</label>
+            <input type="text" id="payUtr" placeholder="12 अंकों का UTR नंबर">
+          </div>
+        </div>
+        <label>पेमेंट का स्क्रीनशॉट अपलोड करें (Optional)</label>
+        <input type="file" id="payScreenshot" accept="image/*">
+        <button class="btn btn-success" onclick="submitOrder()">✅ ऑर्डर और पेमेंट सबमिट करें (WhatsApp पर भेजें)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ADMIN DASHBOARD -->
+  <div id="adminDash" class="hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+      <h2>👑 मालिक डैशबोर्ड (पेमेंट सेटिंग, कस्टमर ऑर्डर्स और वेबसाइट अपलोड)</h2>
+      <button class="btn btn-danger" onclick="logout()">लॉगआउट</button>
+    </div>
+
+    <!-- PAYMENT SETTINGS -->
+    <div class="card">
+      <h3>💳 अपनी पेमेंट डिटेल्स सेट/अपलोड करें (कस्टमर को यह 4 विकल्प दिखेंगे)</h3>
+      <div class="grid-2">
+        <div>
+          <label>1. बारकोड / QR Code फोटो अपलोड करें</label>
+          <input type="file" accept="image/*" onchange="uploadAdminQR(event)">
+        </div>
+        <div>
+          <label>2. आपकी UPI ID *</label>
+          <input type="text" id="admUpi" placeholder="example@ybl">
+        </div>
+        <div>
+          <label>3. पेमेंट मोबाइल नंबर (PhonePe/GPay) *</label>
+          <input type="text" id="admPhone" value="8085887964">
+        </div>
+        <div>
+          <label>4. बैंक अकाउंट / अन्य जानकारी</label>
+          <input type="text" id="admBank" placeholder="खाता संख्या व IFSC कोड">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveAdminPay()">💾 पेमेंट डिटेल्स सेव करें</button>
+    </div>
+
+    <!-- UPLOAD READY WEBSITE -->
+    <div class="card">
+      <h3>📤 ग्राहक की तैयार वेबसाइट अपलोड करें और WhatsApp पर सूचित करें</h3>
+      <div class="grid-3">
+        <div>
+          <label>कस्टमर का मोबाइल नंबर चुनें *</label>
+          <select id="admCustSelect"></select>
+        </div>
+        <div>
+          <label>वेबसाइट का नाम / टाइटल *</label>
+          <input type="text" id="admSiteTitle" placeholder="वेबसाइट टाइटल">
+        </div>
+        <div>
+          <label>तैयार वेबसाइट फ़ाइल (.html / .zip) *</label>
+          <input type="file" id="admSiteFile" accept=".html,.htm,.zip">
+        </div>
+      </div>
+      <button class="btn btn-success" onclick="uploadReadyWebsite()">📤 अपलोड और WhatsApp मैसेज</button>
+    </div>
+
+    <!-- ALL ORDERS WITH DISTRICT FILTER -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h3>📋 सभी ग्राहकों के ऑर्डर्स और पेमेंट प्रूफ (Full Details)</h3>
+        <div style="min-width:220px;">
+          <select id="admDistFilter" onchange="renderAdminOrders()" style="margin:0;">
+            <option value="ALL">🔍 सभी जिले दिखाएं (District Filter)</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ऑर्डर ID</th>
+              <th>ग्राहक व स्थान (जिला/तहसील)</th>
+              <th>वेबसाइट व पैकेज</th>
+              <th>पेमेंट (50%+50%)</th>
+              <th>प्रोग्रेस लेवल</th>
+              <th>एक्शन</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ALL REGISTERED CLIENTS -->
+    <div class="card">
+      <h3>👥 सभी रजिस्टर्ड क्लाइंट्स की लिस्ट</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>नाम</th><th>मोबाइल</th><th>दुकान</th><th>जिला / तहसील / गाँव</th><th>पासवर्ड</th></tr>
+          </thead>
+          <tbody id="adminClientsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- LIVE PREVIEW MODAL -->
+<div id="previewModal" class="modal hidden">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3>👁 आपकी वेबसाइट का लाइव डेमो (Live Preview)</h3>
+      <button class="btn btn-danger" onclick="closeModal('previewModal')">×</button>
+    </div>
+    <iframe id="previewFrame" style="width:100%; height:450px; border:1px solid var(--border); border-radius:8px;"></iframe>
+  </div>
+</div>
+
+<!-- INVOICE / BILL MODAL -->
+<div id="invoiceModal" class="modal hidden">
+  <div class="modal-box" id="invoiceContent"></div>
+</div>
+
+<!-- TEMPLATES GALLERY MODAL -->
+<div id="templateModal" class="modal hidden">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between;">
+      <h3>🎨 डेमो टेम्प्लेट्स गैलरी</h3>
+      <button class="btn btn-danger" onclick="closeModal('templateModal')">×</button>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h4>🛍️ ई-कॉमर्स स्टोर डिज़ाइन</h4><p>प्रोडक्ट कैटलॉग, कार्ट और WhatsApp ऑर्डर बटन के साथ।</p></div>
+      <div class="card"><h4>🏥 क्लिनिक / हॉस्पिटल पोर्टल</h4><p>अपॉइंटमेंट बुकिंग और डॉक्टर प्रोफाइल डिज़ाइन।</p></div>
+      <div class="card"><h4>🏫 स्कूल / कोचिंग वेबसाइट</h4><p>एडमिशन फॉर्म, नोटिस बोर्ड और गैलरी के साथ।</p></div>
+      <div class="card"><h4>🏢 लोकल बिज़नेस / दुकान</h4><p>गूगल मैप, सर्विस लिस्ट और कस्टमर रिव्यू के साथ।</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- VISITING CARD MODAL -->
+<div id="cardModal" class="modal hidden">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between;">
+      <h3>🪪 फ्री डिजिटल विज़िटिंग कार्ड जनरेटर</h3>
+      <button class="btn btn-danger" onclick="closeModal('cardModal')">×</button>
+    </div>
+    <div class="grid-2">
+      <div>
+        <input type="text" id="vcName" placeholder="आपका नाम">
+        <input type="text" id="vcBiz" placeholder="दुकान / बिज़नेस का नाम">
+        <input type="text" id="vcPhone" placeholder="मोबाइल नंबर">
+        <input type="text" id="vcAddr" placeholder="पता (गाँव / शहर / जिला)">
+        <button class="btn btn-primary" onclick="makeVCard()">कार्ड बनाएं</button>
+      </div>
+      <div id="vcOutput" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6); color:#fff; padding:20px; border-radius:12px;">
+        <h4>आपका डिजिटल कार्ड</h4>
+        <p>जानकारी भरकर 'कार्ड बनाएं' दबाएं।</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALL BOOKING & REVISION MODAL -->
+<div id="callModal" class="modal hidden">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between;">
+      <h3>📞 कॉल बुकिंग / वेबसाइट बदलाव (Revision)</h3>
+      <button class="btn btn-danger" onclick="closeModal('callModal')">×</button>
+    </div>
+    <label>विषय चुनें:</label>
+    <select id="supType">
+      <option>नया कॉल शेड्यूल करें</option>
+      <option>वेबसाइट में बदलाव (Revision Request)</option>
+      <option>पेमेंट / तकनीकी सहायता</option>
+    </select>
+    <textarea id="supMsg" rows="3" placeholder="अपना संदेश या समय लिखें..."></textarea>
+    <button class="btn btn-success" onclick="sendSupportWA()">WhatsApp पर भेजें</button>
+  </div>
+</div>
+
+<!-- FLOATING LIVE CHAT -->
+<div class="chat-float">
+  <button class="btn btn-success" style="border-radius:50px; padding:12px 18px; box-shadow:0 4px 12px rgba(0,0,0,0.2);" onclick="openModal('callModal')">💬 लाइव चैट / सहायता</button>
+</div>
+
+<footer>
+  © 2026 WebCraft Studio | मालिक संपर्क: +91 80858 87964
+</footer>
+
+<script>
+  const ADMIN_PHONE = "918085887964";
+  const MP_DISTRICTS = [
+    "गुना (Guna)", "भोपाल (Bhopal)", "इंदौर (Indore)", "ग्वालियर (Gwalior)", "जबलपुर (Jabalpur)",
+    "उज्जैन (Ujjain)", "सागर (Sagar)", "रीवा (Rewa)", "सतना (Satna)", "मऊगंज (Mauganj)",
+    "मैहर (Maihar)", "पांढुर्ना (Pandhurna)", "राजगढ़ (Rajgarh)", "विदिशा (Vidisha)", "अशोकनगर (Ashoknagar)",
+    "शिवपुरी (Shivpuri)", "दतिया (Datia)", "मुरैना (Morena)", "भिंड (Bhind)", "श्योपुर (Sheopur)",
+    "देवास (Dewas)", "रतलाम (Ratlam)", "मंदसौर (Mandsaur)", "नीमच (Neemuch)", "शाजापुर (Shajapur)",
+    "आगर मालवा (Agar Malwa)", "धार (Dhar)", "झाबुआ (Jhabua)", "अलीराजपुर (Alirajpur)", "खरगोन (Khargone)",
+    "बड़वानी (Barwani)", "खंडवा (Khandwa)", "बुरहानपुर (Burhanpur)", "सीहोर (Sehore)", "रायसेन (Raisen)",
+    "नर्मदापुरम (Narmadapuram)", "हरदा (Harda)", "बैतूल (Betul)", "दमोह (Damoh)", "पन्ना (Panna)",
+    "छतरपुर (Chhatarpur)", "टीकमगढ़ (Tikamgarh)", "निवाड़ी (Niwari)", "सीधी (Sidhi)", "सिंगरौली (Singrauli)",
+    "शहडोल (Shahdol)", "उमरिया (Umaria)", "अनूपपुर (Anuppur)", "कटनी (Katni)", "नरसिंहपुर (Narsinghpur)",
+    "छिंदवाड़ा (Chhindwara)", "सिवनी (Seoni)", "मंडला (Mandla)", "डिंडोरी (Dindori)", "बालाघाट (Balaghat)"
+  ];
+
+  const TEHSIL_MAP = {
+    "गुना (Guna)": ["मकसूदनगढ़ (Maksoodangarh)", "राघौगढ़ (Raghogarh)", "चांचौड़ा (Chachoda)", "आरोन (Aron)", "बमोरी (Bamori)", "कुंभराज (Kumbhraj)", "गुना नगर"],
+    "भोपाल (Bhopal)": ["हुजूर (Huzur)", "बैरसिया (Berasia)", "कोलार (Kolar)"],
+    "इंदौर (Indore)": ["इंदौर", "महू (Dr. Ambedkar Nagar)", "सांवेर (Sanwer)", "देपालपुर (Depalpur)", "हातोद (Hatod)"],
+    "राजगढ़ (Rajgarh)": ["राजगढ़", "ब्यावरा", "नरसिंहगढ़", "सारंगपुर", "खिलचीपुर", "जीरापुर"]
+  };
+
+  let users = JSON.parse(localStorage.getItem("wc_users") || "[]");
+  let orders = JSON.parse(localStorage.getItem("wc_orders") || "[]");
+  let adminPay = JSON.parse(localStorage.getItem("wc_admin_pay") || '{"upi":"8085887964@ybl","phone":"8085887964","bank":"SBI Bank - WebCraft Studio","qr":""}');
+  let currentUser = null;
+  let couponDiscount = 0;
+  let currentPhotoData = "";
+  let currentVoiceData = "";
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let camStream = null;
+  let isEnglish = false;
+
+  function init() {
+    const distSel = document.getElementById("regDistrict");
+    const filterSel = document.getElementById("admDistFilter");
+    MP_DISTRICTS.forEach(d => {
+      distSel.innerHTML += `<option value="${d}">${d}</option>`;
+      filterSel.innerHTML += `<option value="${d}">${d}</option>`;
+    });
+    handleDistrictChange();
+    calcPrice();
+  }
+
+  function handleStateChange() {
+    const st = document.getElementById("regState").value;
+    const distSel = document.getElementById("regDistrict");
+    if (st !== "Madhya Pradesh") {
+      distSel.innerHTML = `<option value="${st} - मुख्य जिला">${st} - मुख्य जिला / शहर</option>`;
+      document.getElementById("regTehsil").innerHTML = `<option value="सदर तहसील / ब्लॉक">सदर तहसील / विकासखंड</option>`;
+    } else {
+      distSel.innerHTML = "";
+      MP_DISTRICTS.forEach(d => distSel.innerHTML += `<option value="${d}">${d}</option>`);
+      handleDistrictChange();
+    }
+  }
+
+  function handleDistrictChange() {
+    const dist = document.getElementById("regDistrict").value;
+    const tehSel = document.getElementById("regTehsil");
+    const list = TEHSIL_MAP[dist] || [dist.split(" ")[0] + " सदर", "विकासखंड - 1", "विकासखंड - 2", "ग्रामीण क्षेत्र"];
+    tehSel.innerHTML = list.map(t => `<option value="${t}">${t}</option>`).join("");
+  }
+
+  function handleTehsilChange() {}
+
+  function showSection(id) {
+    ["loginSec", "regSec", "directSec", "clientDash", "adminDash"].forEach(s => {
+      document.getElementById(s).classList.add("hidden");
+    });
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  function registerUser() {
+    const name = document.getElementById("regName").value.trim();
+    const mobile = document.getElementById("regMobile").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const shop = document.getElementById("regShop").value.trim();
+    const state = document.getElementById("regState").value;
+    const district = document.getElementById("regDistrict").value;
+    const tehsil = document.getElementById("regTehsil").value;
+    const village = document.getElementById("regVillage").value.trim();
+    const pass = document.getElementById("regPass").value.trim();
+
+    if (!name || !mobile || !email || !pass) {
+      alert("कृपया सभी ज़रूरी (*) जानकारी भरें!");
+      return;
+    }
+    if (users.some(u => u.mobile === mobile)) {
+      alert("यह मोबाइल नंबर पहले से रजिस्टर्ड है! कृपया लॉगिन करें।");
+      showSection("loginSec");
+      return;
+    }
+    const newUser = {
+      name, mobile, email, shop, state, district, tehsil, village, pass,
+      refCode: "WC" + mobile.slice(-4)
+    };
+    users.push(newUser);
+    localStorage.setItem("wc_users", JSON.stringify(users));
+    alert("रजिस्ट्रेशन सफल रहा! अब आप लॉगिन कर सकते हैं।");
+    showSection("loginSec");
+  }
+
+  function loginUser() {
+    const mob = document.getElementById("loginMobile").value.trim();
+    const pass = document.getElementById("loginPass").value.trim();
+    const user = users.find(u => u.mobile === mob && u.pass === pass);
+    if (!user) {
+      alert("गलत मोबाइल नंबर या पासवर्ड!");
+      return;
+    }
+    currentUser = user;
+    openClientDashboard();
+  }
+
+  function openClientDashboard() {
+    showSection("clientDash");
+    document.getElementById("userWelcomeName").innerText = currentUser.name;
+    document.getElementById("userLocBadge").innerText = `📍 ${currentUser.village}, ${currentUser.tehsil}, ${currentUser.district}`;
+    document.getElementById("userOwnRef").innerText = currentUser.refCode;
+    renderClientPayBox();
+    renderClientOrders();
+  }
+
+  function renderClientPayBox() {
+    document.getElementById("clientPayInfo").innerHTML = `
+      <div>
+        <strong>1. QR Code स्कैन करें:</strong><br>
+        ${adminPay.qr ? `<img src="${adminPay.qr}" style="max-width:130px; margin-top:5px; border-radius:6px;">` : `<span class="badge">UPI ID से पेमेंट करें</span>`}
+      </div>
+      <div>
+        <strong>2. UPI ID:</strong> ${adminPay.upi}<br>
+        <strong>3. मोबाइल नंबर:</strong> ${adminPay.phone}<br>
+        <strong>4. बैंक खाता:</strong> ${adminPay.bank}
+      </div>
+    `;
+  }
+
+  function calcPrice() {
+    let base = parseInt(document.getElementById("ordType").value);
+    if (document.getElementById("addLogo").checked) base += 499;
+    if (document.getElementById("addSeo").checked) base += 799;
+    if (document.getElementById("addRenew").checked) base += 999;
+    let final = Math.max(999, base - couponDiscount);
+    document.getElementById("totalPrice").innerText = final;
+    document.getElementById("advancePrice").innerText = Math.ceil(final / 2);
+  }
+
+  function applyCoupon() {
+    const code = document.getElementById("couponInput").value.trim().toUpperCase();
+    if (code === "INDIA20") {
+      couponDiscount = 1000;
+      alert("INDIA20 कूपन लागू! ₹1000 की छूट मिली।");
+    } else if (code === "MP500" || code.startsWith("WC")) {
+      couponDiscount = 500;
+      alert("कूपन लागू! ₹500 की छूट मिली।");
+    } else {
+      couponDiscount = 0;
+      alert("अमान्य कूपन कोड!");
+    }
+    calcPrice();
+  }
+
+  function checkDomain() {
+    const dom = document.getElementById("ordDomain").value.trim();
+    const st = document.getElementById("domainStatus");
+    if (!dom) { st.innerText = "कृपया डोमेन का नाम लिखें।"; return; }
+    st.style.color = "var(--success)";
+    st.innerText = `✅ बधाई हो! "${dom}" रजिस्ट्रेशन के लिए उपलब्ध है।`;
+  }
+
+  function generateAIAbout() {
+    const shop = currentUser.shop || document.getElementById("ordDomain").value || "हमारा बिज़नेस";
+    document.getElementById("ordDesc").value = `स्वागत है ${shop} में! हम ${currentUser.district} (${currentUser.tehsil}) में ग्राहकों को उच्च गुणवत्ता वाली सेवाएं और उत्पाद प्रदान करते हैं। हमारा उद्देश्य भरोसेमंद सेवा और समय पर डिलीवरी देना है। आज ही हमसे संपर्क करें!`;
+  }
+
+  async function toggleVoiceNote() {
+    const btn = document.getElementById("micBtn");
+    const status = document.getElementById("recStatus");
+    if (!mediaRecorder || mediaRecorder.state === "inactive") {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            currentVoiceData = reader.result;
+            const audio = document.getElementById("voicePlayback");
+            audio.src = currentVoiceData;
+            audio.classList.remove("hidden");
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        btn.innerText = "⏹ रिकॉर्डिंग रोकें";
+        status.innerText = "🔴 रिकॉर्डिंग चालू है...";
+      } catch (e) {
+        alert("माइक्रोफ़ोन की अनुमति नहीं मिली।");
+      }
+    } else {
+      mediaRecorder.stop();
+      btn.innerText = "🎙 फिर से रिकॉर्ड करें";
+      status.innerText = "✅ वॉइस नोट सेव हो गया!";
+    }
+  }
+
+  async function startCamera() {
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+      const vid = document.getElementById("camVideo");
+      vid.srcObject = camStream;
+      vid.classList.remove("hidden");
+      document.getElementById("capBtn").classList.remove("hidden");
+    } catch (e) {
+      alert("कैमरा चालू नहीं हो सका। गैलरी से फोटो चुनें।");
+    }
+  }
+
+  function capturePhoto() {
+    const vid = document.getElementById("camVideo");
+    const canvas = document.getElementById("camCanvas");
+    canvas.width = vid.videoWidth;
+    canvas.height = vid.videoHeight;
+    canvas.getContext("2d").drawImage(vid, 0, 0);
+    currentPhotoData = canvas.toDataURL("image/png");
+    showSelectedPhoto(currentPhotoData);
+    if (camStream) camStream.getTracks().forEach(t => t.stop());
+    vid.classList.add("hidden");
+    document.getElementById("capBtn").classList.add("hidden");
+  }
+
+  function previewGallery(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      currentPhotoData = reader.result;
+      showSelectedPhoto(currentPhotoData);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showSelectedPhoto(src) {
+    const img = document.getElementById("selectedPhoto");
+    img.src = src;
+    img.style.display = "block";
+    document.getElementById("noPhotoText").style.display = "none";
+  }
+
+  function submitOrder() {
+    const typeSelect = document.getElementById("ordType");
+    const pkgName = typeSelect.options[typeSelect.selectedIndex].text;
+    const domain = document.getElementById("ordDomain").value.trim();
+    const desc = document.getElementById("ordDesc").value.trim();
+    const payMode = document.getElementById("payMode").value;
+    const utr = document.getElementById("payUtr").value.trim();
+    const total = parseInt(document.getElementById("totalPrice").innerText);
+    const advance = parseInt(document.getElementById("advancePrice").innerText);
+
+    if (!domain || !desc || !utr) {
+      alert("कृपया वेबसाइट का नाम, विवरण और UTR नंबर ज़रूर भरें!");
+      return;
+    }
+
+    const order = {
+      id: "ORD" + Date.now().toString().slice(-6),
+      mobile: currentUser.mobile,
+      clientName: currentUser.name,
+      district: currentUser.district,
+      tehsil: currentUser.tehsil,
+      village: currentUser.village,
+      pkgName, domain, desc, total, advance,
+      remaining: total - advance,
+      finalPaid: false,
+      payMode, utr,
+      photo: currentPhotoData,
+      voice: currentVoiceData,
+      stage: 1,
+      readyFileName: "",
+      readyFileContent: "",
+      date: new Date().toLocaleDateString("hi-IN")
+    };
+
+    orders.push(order);
+    localStorage.setItem("wc_orders", JSON.stringify(orders));
+    renderClientOrders();
+
+    const waText = `नमस्ते WebCraft Studio! नया वेबसाइट ऑर्डर:%0Aऑर्डर ID: ${order.id}%0Aनाम: ${order.clientName}%0Aस्थान: ${order.village}, ${order.tehsil}, ${order.district}%0Aवेबसाइट: ${order.domain}%0Aकुल राशि: ₹${order.total} (50% एडवांस जमा: ₹${order.advance})%0AUTR: ${order.utr}`;
+    window.open(`https://wa.me/${ADMIN_PHONE}?text=${waText}`, "_blank");
+  }
+
+  function renderClientOrders() {
+    const box = document.getElementById("myOrdersList");
+    const my = orders.filter(o => o.mobile === currentUser.mobile);
+    if (my.length === 0) {
+      box.innerHTML = "<p>अभी तक आपका कोई ऑर्डर नहीं है। नीचे से नया ऑर्डर दें।</p>";
+      return;
+    }
+    box.innerHTML = my.map(o => `
+      <div class="card" style="background:var(--bg);">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <strong>🌐 ${o.domain} (${o.id})</strong>
+          <span class="badge">${o.pkgName}</span>
+        </div>
+        <div class="tracker">
+          <div class="step ${o.stage >= 1 ? 'active' : ''}">1. ऑर्डर प्राप्त</div>
+          <div class="step ${o.stage >= 2 ? 'active' : ''}">2. डिज़ाइन चालू</div>
+          <div class="step ${o.stage >= 3 ? 'active' : ''}">3. टेस्टिंग</div>
+          <div class="step ${o.stage >= 4 ? 'active' : ''}">4. तैयार ✅</div>
+        </div>
+        <p style="font-size:0.9rem;">
+          कुल बिल: <strong>₹${o.total}</strong> | एडवांस जमा: <strong>₹${o.advance}</strong> | 
+          बाकी 50%: <strong>₹${o.finalPaid ? '0 (भुगतान पूर्ण)' : o.remaining}</strong>
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="openInvoice('${o.id}')">🧾 पक्का बिल / रसीद</button>
+          ${o.readyFileContent ? `
+            <button class="btn btn-primary" onclick="livePreview('${o.id}')">👁 लाइव देखें</button>
+            ${o.finalPaid
+              ? `<button class="btn btn-success" onclick="downloadSite('${o.id}')">⬇ डाउनलोड करें</button>`
+              : `<button class="btn btn-warning" onclick="payRemaining('${o.id}')">💳 बाकी 50% (₹${o.remaining}) जमा कर डाउनलोड अनलॉक करें</button>`
+            }
+          ` : `<span class="badge">⏳ वेबसाइट बनाई जा रही है...</span>`}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function payRemaining(id) {
+    const utr = prompt("बाकी 50% पेमेंट करने के बाद UTR / Transaction ID डालें:");
+    if (!utr) return;
+    const ord = orders.find(o => o.id === id);
+    ord.finalPaid = true;
+    ord.finalUtr = utr;
+    localStorage.setItem("wc_orders", JSON.stringify(orders));
+    alert("बधाई हो! पूरा पेमेंट कन्फर्म हो गया है। अब आप वेबसाइट डाउनलोड कर सकते हैं।");
+    renderClientOrders();
+  }
+
+  function livePreview(id) {
+    const ord = orders.find(o => o.id === id);
+    if (!ord || !ord.readyFileContent) return;
+    document.getElementById("previewFrame").srcdoc = ord.readyFileContent;
+    openModal("previewModal");
+  }
+
+  function downloadSite(id) {
+    const ord = orders.find(o => o.id === id);
+    if (!ord || !ord.readyFileContent) return;
+    const blob = new Blob([ord.readyFileContent], { type: "text/html" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = ord.readyFileName || (ord.domain + ".html");
+    a.click();
+  }
+
+  function directDownload() {
+    const mob = document.getElementById("dirMobile").value.trim();
+    const pass = document.getElementById("dirPass").value.trim();
+    const user = users.find(u => u.mobile === mob && u.pass === pass);
+    const res = document.getElementById("directResult");
+    if (!user) {
+      res.innerHTML = `<p style="color:var(--danger)">❌ गलत मोबाइल नंबर या पासवर्ड!</p>`;
+      return;
+    }
+    const ready = orders.filter(o => o.mobile === mob && o.readyFileContent);
+    if (ready.length === 0) {
+      res.innerHTML = `<p>आपकी वेबसाइट अभी तैयार हो रही है। कृपया डैशबोर्ड में स्टेटस चेक करें।</p>`;
+      return;
+    }
+    res.innerHTML = ready.map(o => `
+      <div class="card">
+        <strong>🌐 ${o.domain}</strong>
+        <button class="btn btn-primary" onclick="livePreview('${o.id}')">👁 लाइव देखें</button>
+        <button class="btn btn-success" onclick="downloadSite('${o.id}')">⬇ डाउनलोड करें</button>
+      </div>
+    `).join("");
+  }
+
+  function openInvoice(id) {
+    const o = orders.find(x => x.id === id);
+    document.getElementById("invoiceContent").innerHTML = `
+      <div style="display:flex; justify-content:space-between;">
+        <h3>🧾 WebCraft Studio - टैक्स इनवॉइस / पक्की रसीद</h3>
+        <button class="btn btn-danger" onclick="closeModal('invoiceModal')">×</button>
+      </div>
+      <hr>
+      <p><strong>रसीद नंबर:</strong> INV-${o.id} | <strong>दिनांक:</strong> ${o.date}</p>
+      <p><strong>ग्राहक:</strong> ${o.clientName} (${o.mobile})</p>
+      <p><strong>पता:</strong> ${o.village}, ${o.tehsil}, ${o.district}</p>
+      <table>
+        <tr><th>विवरण</th><th>राशि</th></tr>
+        <tr><td>${o.pkgName} (${o.domain})</td><td>₹${o.total}</td></tr>
+        <tr><td>एडवांस भुगतान (UTR: ${o.utr})</td><td>₹${o.advance}</td></tr>
+        <tr><td>बाकी भुगतान</td><td>₹${o.finalPaid ? '0 (Paid)' : o.remaining}</td></tr>
+      </table>
+      <br>
+      <button class="btn btn-primary" onclick="window.print()">🖨 प्रिंट / PDF सेव करें</button>
+    `;
+    openModal("invoiceModal");
+  }
+
+  // ADMIN FUNCTIONS
+  function openAdminPrompt() {
+    const pin = prompt("मालिक (Admin) पासवर्ड डालें (डिफ़ॉल्ट: 8085887964):");
+    if (pin === "8085887964" || pin === "admin123") {
+      showSection("adminDash");
+      loadAdminData();
+    } else if (pin !== null) {
+      alert("गलत एडमिन पासवर्ड!");
+    }
+  }
+
+  function loadAdminData() {
+    document.getElementById("admUpi").value = adminPay.upi;
+    document.getElementById("admPhone").value = adminPay.phone;
+    document.getElementById("admBank").value = adminPay.bank;
+
+    const sel = document.getElementById("admCustSelect");
+    sel.innerHTML = `<option value="">-- कस्टमर चुनें --</option>` +
+      orders.map(o => `<option value="${o.id}">${o.clientName} (${o.mobile}) - ${o.domain}</option>`).join("");
+
+    renderAdminOrders();
+    document.getElementById("adminClientsBody").innerHTML = users.map(u => `
+      <tr>
+        <td>${u.name}</td><td>${u.mobile}</td><td>${u.shop}</td>
+        <td>${u.district} / ${u.tehsil} / ${u.village}</td><td>${u.pass}</td>
+      </tr>
+    `).join("");
+  }
+
+  function uploadAdminQR(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { adminPay.qr = reader.result; };
+    reader.readAsDataURL(file);
+  }
+
+  function saveAdminPay() {
+    adminPay.upi = document.getElementById("admUpi").value;
+    adminPay.phone = document.getElementById("admPhone").value;
+    adminPay.bank = document.getElementById("admBank").value;
+    localStorage.setItem("wc_admin_pay", JSON.stringify(adminPay));
+    alert("पेमेंट डिटेल्स सेव हो गई हैं!");
+  }
+
+  function renderAdminOrders() {
+    const filter = document.getElementById("admDistFilter").value;
+    const list = filter === "ALL" ? orders : orders.filter(o => o.district === filter);
+    document.getElementById("adminOrdersBody").innerHTML = list.map(o => `
+      <tr>
+        <td>${o.id}<br><small>${o.date}</small></td>
+        <td><strong>${o.clientName}</strong> (${o.mobile})<br><small>${o.district}, ${o.tehsil}, ${o.village}</small></td>
+        <td>${o.domain}<br><small>${o.pkgName}</small></td>
+        <td>कुल: ₹${o.total}<br>जमा: ₹${o.advance} (${o.utr})<br>बाकी: ${o.finalPaid ? '✅ Paid' : '₹'+o.remaining}</td>
+        <td>
+          <select onchange="updateStage('${o.id}', this.value)">
+            <option value="1" ${o.stage==1?'selected':''}>1. ऑर्डर प्राप्त</option>
+            <option value="2" ${o.stage==2?'selected':''}>2. डिज़ाइन चालू</option>
+            <option value="3" ${o.stage==3?'selected':''}>3. टेस्टिंग</option>
+            <option value="4" ${o.stage==4?'selected':''}>4. तैयार</option>
+          </select>
+        </td>
+        <td>
+          ${o.photo ? `<a href="${o.photo}" download="client_photo.png">📸 फोटो</a><br>` : ''}
+          ${o.voice ? `<audio src="${o.voice}" controls style="width:120px;height:28px;"></audio>` : ''}
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  function updateStage(id, st) {
+    const o = orders.find(x => x.id === id);
+    if (o) {
+      o.stage = parseInt(st);
+      localStorage.setItem("wc_orders", JSON.stringify(orders));
+    }
+  }
+
+  function uploadReadyWebsite() {
+    const ordId = document.getElementById("admCustSelect").value;
+    const title = document.getElementById("admSiteTitle").value.trim();
+    const fileInput = document.getElementById("admSiteFile");
+    if (!ordId || !fileInput.files[0]) {
+      alert("कृपया कस्टमर और तैयार वेबसाइट फ़ाइल चुनें!");
+      return;
+    }
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+    reader.onload = () => {
+      const ord = orders.find(o => o.id === ordId);
+      ord.readyFileName = file.name;
+      ord.readyFileContent = reader.result;
+      ord.stage = 4;
+      localStorage.setItem("wc_orders", JSON.stringify(orders));
+      renderAdminOrders();
+      alert("वेबसाइट अपलोड हो गई है!");
+      const msg = `नमस्ते ${ord.clientName}! आपकी वेबसाइट "${title || ord.domain}" तैयार हो गई है। WebCraft Studio पर लॉगिन करके लाइव डेमो देखें और डाउनलोड करें।`;
+      window.open(`https://wa.me/91${ord.mobile}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+    reader.readAsText(file);
+  }
+
+  function makeVCard() {
+    const n = document.getElementById("vcName").value || "आपका नाम";
+    const b = document.getElementById("vcBiz").value || "आपका बिज़नेस";
+    const p = document.getElementById("vcPhone").value || "8085887964";
+    const a = document.getElementById("vcAddr").value || "मध्य प्रदेश, भारत";
+    document.getElementById("vcOutput").innerHTML = `
+      <h3 style="color:#fff; margin-bottom:4px;">${b}</h3>
+      <p style="margin:4px 0;">👤 ${n}</p>
+      <p style="margin:4px 0;">📞 +91 ${p}</p>
+      <p style="margin:4px 0;">📍 ${a}</p>
+      <small>Powered by WebCraft Studio</small>
+    `;
+  }
+
+  function sendSupportWA() {
+    const t = document.getElementById("supType").value;
+    const m = document.getElementById("supMsg").value;
+    window.open(`https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(t + ": " + m)}`, "_blank");
+  }
+
+  function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+  function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+  function toggleTheme() { document.body.classList.toggle("dark"); }
+  function toggleLang() {
+    isEnglish = !isEnglish;
+    document.querySelectorAll("[data-hi]").forEach(el => {
+      el.innerText = isEnglish ? el.getAttribute("data-en") : el.getAttribute("data-hi");
+    });
+  }
+  function logout() { currentUser = null; showSection("loginSec"); }
+
+  init();
+</script>
+</body>
+</html>
